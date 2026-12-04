@@ -1,0 +1,9 @@
+# Your wrap contains private project names and prompts: never commit it.
+wrap-output/
+demo-data/
+narrative.json
+
+__pycache__/
+*.pyc
+.DS_Store
+.claude/settings.local.json
