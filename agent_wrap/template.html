@@ -76,6 +76,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card::after{content:"";position:absolute;inset:0;background-image:var(--grain);opacity:.38;mix-blend-mode:overlay;pointer-events:none;z-index:8}
 .content{position:absolute;top:16cqh;left:7cqw;right:7cqw;bottom:7cqh;display:flex;flex-direction:column;gap:2cqh;z-index:3;transform-origin:0 0}
 .content > *{position:relative}
+.content > :not(.spacer){flex-shrink:0}
 .card.active,.card.leaving{visibility:visible}
 .card.active{z-index:3}.card.leaving{z-index:2}
 .card.active.enter{animation:reveal .78s cubic-bezier(.75,0,.2,1) both}
@@ -326,6 +327,61 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card.active .cta .ico{animation:nudge 1.4s ease-in-out infinite 1.6s}
 @keyframes nudge{50%{transform:translateX(1.6cqw)}}
 
+/* ================= mascot ================= */
+.mascot{display:block;width:100%;height:auto;image-rendering:pixelated;overflow:visible}
+.card.active .mascot,.brand .mascot{animation:bob 1.1s steps(2) infinite}
+.mascot .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.2s steps(1) infinite}
+@keyframes bob{50%{transform:translateY(-4%)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}94%,97%{transform:scaleY(.15)}}
+.hero{display:flex;align-items:flex-end;gap:3cqw}
+.hero .mascot{width:30cqw;flex:none}
+.hero .say{position:relative;margin-bottom:9cqw;padding:2.6cqw 3.8cqw;border-radius:5cqw 5cqw 5cqw 1cqw;background:var(--ink);color:var(--bg);font-size:4.2cqw;font-weight:500;line-height:1.15}
+
+/* ================= claude theme (warm, editorial) ================= */
+.theme-claude{--serif:"Fraunces", Georgia, "Times New Roman", serif}
+.theme-claude,.theme-claude #ambient{background:#141413}
+.theme-claude #ambient i:nth-child(1){background:var(--amb-a,#1f1e1d)}
+.theme-claude #ambient i:nth-child(2){background:var(--amb-b,#d97757)}
+.theme-claude .card{font-family:ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif}
+.theme-claude .card::after{opacity:.26}
+.theme-claude .th-grape{--bg:#1f1e1d;--ink:#faf9f5;--a:#d97757;--b:#d4a27f;--c:#b5c29c}
+.theme-claude .th-lime{--bg:#f0eee6;--ink:#1f1e1d;--a:#c15f3c;--b:#788c5d;--c:#d4a27f}
+.theme-claude .th-ocean{--bg:#262624;--ink:#faf9f5;--a:#e8a87c;--b:#6a9bcc;--c:#d97757}
+.theme-claude .th-tomato{--bg:#d97757;--ink:#1f1e1d;--a:#faf9f5;--b:#1f1e1d;--c:#f3d9c9}
+.theme-claude .th-ink{--bg:#141413;--ink:#faf9f5;--a:#d97757;--b:#ebdbbc;--c:#788c5d}
+.theme-claude .th-mint{--bg:#3f4a33;--ink:#faf9f5;--a:#ebdbbc;--b:#d97757;--c:#b5c29c}
+.theme-claude .th-peach{--bg:#ebdbbc;--ink:#1f1e1d;--a:#b5532f;--b:#788c5d;--c:#6a9bcc}
+.theme-claude .th-sky{--bg:#d4a27f;--ink:#1f1e1d;--a:#7a2e14;--b:#faf9f5;--c:#3f4a33}
+.theme-claude .th-sun{--bg:#faf9f5;--ink:#1f1e1d;--a:#d97757;--b:#6a9bcc;--c:#d4a27f}
+.theme-claude .th-holo{--bg:#1f1e1d;--ink:#faf9f5;--a:#faf9f5;--b:#d97757;--c:#d4a27f}
+.theme-claude :is(.h1,.h2,.mega,.lead,.tile b,.tr .rk,.tr .tt b,.hb b,.tc-name,.bento b,.bubble,.donut .ctr,.gauge .read b,.clock .face b,.cloud span,.q p,.cover,.hero .say,.mq){font-family:var(--serif)}
+.theme-claude .h1,.theme-claude .h2{font-weight:500;letter-spacing:-.035em}
+.theme-claude .mega{font-weight:400;letter-spacing:-.04em;text-shadow:none}
+.theme-claude .lead{font-style:italic;font-weight:400;letter-spacing:-.01em}
+.theme-claude .tile b,.theme-claude .bento b,.theme-claude .tc-name,.theme-claude .gauge .read b{font-weight:500;letter-spacing:-.03em}
+.theme-claude .tr .rk{font-weight:400;font-style:italic}
+.theme-claude .tr .tt b,.theme-claude .hb b,.theme-claude .q p{font-weight:500}
+.theme-claude .cloud span{font-weight:500;font-style:italic}
+.theme-claude .mq{font-style:italic;font-weight:500;opacity:.12}
+.theme-claude .bubble{font-weight:400}
+.theme-claude .bubble::before{font-family:var(--serif)}
+.theme-claude .heat i.l4{box-shadow:none}
+.theme-claude .opt.right{background:#788c5d}.theme-claude .opt.right .lt{color:#788c5d}
+.theme-claude .opt.wrong{background:#bf4d43}.theme-claude .opt.wrong .lt{color:#bf4d43}
+.theme-claude .stamp{border-color:#c15f3c;color:#c15f3c}
+.theme-claude .tcard{background:conic-gradient(from var(--ang,0deg),#d97757,#ebdbbc,#788c5d,#d4a27f,#6a9bcc,#d97757);box-shadow:0 5cqw 12cqw rgba(0,0,0,.5),0 0 10cqw rgba(217,119,87,.35)}
+.theme-claude .tcard .in{background:radial-gradient(120% 80% at 20% 0%,#4a3328 0%,#262624 55%,#1a1918 100%)}
+.theme-claude .tcard .in::after{background:conic-gradient(from 90deg at 70% 30%,#d9775555,#ebdbbc44,#788c5d33,#d9775555)}
+.theme-claude .tc-emb{background:#f0eee6;box-shadow:0 0 6cqw rgba(217,119,87,.45);padding:2.4cqw}
+.theme-claude .radar polygon.me{fill:rgba(217,119,87,.35);stroke:#d97757}
+.theme-claude .radar text{font-family:var(--serif)}
+.theme-claude .radar text.top{fill:#ebdbbc}
+.theme-claude .tc-foot b{color:#d97757}
+.theme-claude .bento div{color:#1f1e1d}
+.theme-claude .brand .mark{background:none;width:8.4cqw;height:8.4cqw}
+.theme-claude .brand .mark .mascot{width:100%}
+body.grid.theme-claude .brand .mark{width:34px;height:34px}
+
 /* ================= grid view ================= */
 body.grid #app{display:block;height:auto;padding:0 0 60px}
 body.grid .frame{display:block}
@@ -419,6 +475,22 @@ body.still .card *,body.still .card,body.still .card *::before,body.still .card:
   };
   function icon(n) { return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">' + (ICONS[n] || ICONS.sparkle) + "</svg>"; }
 
+  // "Wrappy": Agent Wrap's own pixel mascot, a little gift box (it's a wrap).
+  var WRAPPY = ["....BB..BB....", "...B..BB..B...", "....BBBBBB....", ".LLLLLRRLLLLL.", ".LLLLLRRLLLLL.", "..OOOORROOOO..",
+    "..OEOORROOEO..", "..OEOORROOEO..", "..OOOORROOOO..", "..OOOORROOOO..", "...D......D..."];
+  var WRAPPY_COLORS = { B: "#f5e6d3", R: "#f5e6d3", L: "#c15f3c", O: "#d97757", E: "#1f1e1d", D: "#8c3b1e" };
+  function mascot() {
+    var body = "", eyes = "";
+    WRAPPY.forEach(function (row, y) {
+      for (var x = 0; x < row.length; x++) {
+        var c = row.charAt(x); if (c === ".") continue;
+        var r = '<rect x="' + x + '" y="' + y + '" width="1.02" height="1.02" fill="' + WRAPPY_COLORS[c] + '"/>';
+        if (c === "E") eyes += r; else body += r;
+      }
+    });
+    return '<svg class="mascot" viewBox="0 0 14 11" shape-rendering="crispEdges" aria-label="Wrappy, the Agent Wrap mascot">' + body + '<g class="eyes">' + eyes + "</g></svg>";
+  }
+
   // ---------- decor ----------
   function poly(n, rOuter, rInner) {
     var pts = [];
@@ -500,7 +572,9 @@ body.still .card *,body.still .card,body.still .card *::before,body.still .card:
   function cover(name, ic) {
     var h = hash(name) % 360;
     var letter = (String(name).replace(/[^A-Za-z0-9]/g, "").charAt(0) || "?").toUpperCase();
-    return '<span class="cover" style="background:linear-gradient(135deg,hsl(' + h + ' 92% 62%),hsl(' + ((h + 55) % 360) + ' 88% 46%))">' + (ic ? icon(ic) : letter) + "</span>";
+    var bg = PAL.covers ? "linear-gradient(135deg," + PAL.covers[h % PAL.covers.length][0] + "," + PAL.covers[h % PAL.covers.length][1] + ")"
+      : "linear-gradient(135deg,hsl(" + h + " 92% 62%),hsl(" + ((h + 55) % 360) + " 88% 46%))";
+    return '<span class="cover" style="background:' + bg + '">' + (ic ? icon(ic) : letter) + "</span>";
   }
   function eyebrow(text, icn) { return '<span class="eyebrow rise" style="--i:0"><b>' + icon(icn || "sparkle") + "</b>" + esc(text) + "</span>"; }
   function note(key) {
@@ -535,7 +609,18 @@ body.still .card *,body.still .card,body.still .card *::before,body.still .card:
   var who = esc(whoRaw);
   var label = esc(D.label);
   var empty = !T || T.sessions === 0;
-  var LIGHT = { "th-lime": 1, "th-peach": 1, "th-sky": 1, "th-sun": 1 };
+  var CLAUDE = D.theme === "claude";
+  if (CLAUDE) document.body.classList.add("theme-claude");
+  var LIGHT = CLAUDE ? { "th-lime": 1, "th-tomato": 1, "th-peach": 1, "th-sky": 1, "th-sun": 1 } : { "th-lime": 1, "th-peach": 1, "th-sky": 1, "th-sun": 1 };
+  var PAL = CLAUDE ? {
+    donut: ["#d97757", "#d4a27f", "#b5c29c", "#6a9bcc"],
+    bento: ["#d97757", "#ebdbbc", "#d4a27f", "#f0eee6", "#b5c29c", "#a9c4e0", "#e7c3ae", "#faf9f5"],
+    covers: [["#d97757", "#b5532f"], ["#788c5d", "#56653f"], ["#d4a27f", "#a8754c"], ["#6a9bcc", "#47739f"], ["#c46686", "#9b4766"], ["#8a7967", "#5f5246"]]
+  } : {
+    donut: ["#4df0ff", "#7b61ff", "#ff7ad9", "#ffe14d"],
+    bento: ["#c6ff3d", "#ff7ad9", "#4df0ff", "#ffe14d", "#ffc4ab", "#a9d8ff", "#7cffb2", "#ffffff"],
+    covers: null
+  };
   var TOOL_ICON = { Bash: "terminal", Read: "file", Edit: "pencil", MultiEdit: "pencil", Write: "filePlus", Grep: "search", Glob: "search",
     WebSearch: "globe", WebFetch: "globe", Agent: "bot", Task: "bot", TodoWrite: "list", Skill: "sparkle", NotebookEdit: "pencil",
     AskUserQuestion: "question", TaskStop: "stop", ToolSearch: "search", EnterPlanMode: "compass", ExitPlanMode: "compass" };
@@ -553,7 +638,9 @@ body.still .card *,body.still .card,body.still .card *::before,body.still .card:
   // 1 · intro
   add("intro", "th-grape",
     marquee("AGENT WRAP " + D.label, 8) + marquee("CLAUDE CODE " + D.label, 84, true) +
-    shape("circle", 98, 36, 60, "b", 0, 0) + shape("sparkle", 84, 58, 22, "a", 12, 150) + shape("flower", 90, 80, 30, "c", 0, 300) + shape("ring", 4, 52, 16, "a", 0, 450, .85) +
+    (CLAUDE ? shape("circle", 100, 30, 56, "a", 0, 0, .9) + shape("sparkle", 88, 62, 14, "b", 12, 200) +
+      '<div class="hero pop" style="--i:0">' + mascot() + '<span class="say">Let’s unwrap your year!</span></div>'
+      : shape("circle", 98, 36, 60, "b", 0, 0) + shape("sparkle", 84, 58, 22, "a", 12, 150) + shape("flower", 90, 80, 30, "c", 0, 300) + shape("ring", 4, 52, 16, "a", 0, 450, .85)) +
     '<div class="spacer"></div>' +
     '<p class="lead rise" style="--i:1">' + who + "</p>" +
     '<div class="mega blur" style="--i:2;font-size:' + megaSize(D.label, 36) + 'cqw">' + label + "</div>" +
@@ -581,7 +668,7 @@ body.still .card *,body.still .card,body.still .card *::before,body.still .card:
       note("totals"));
 
     // 3 · tokens
-    var parts = [["Cache reads", TK.cache_read, "#4df0ff"], ["Cache writes", TK.cache_write, "#7b61ff"], ["Output", TK.output, "#ff7ad9"], ["Fresh input", TK.input, "#ffe14d"]];
+    var parts = [["Cache reads", TK.cache_read, PAL.donut[0]], ["Cache writes", TK.cache_write, PAL.donut[1]], ["Output", TK.output, PAL.donut[2]], ["Fresh input", TK.input, PAL.donut[3]]];
     var tsum = parts.reduce(function (a, p) { return a + p[1]; }, 0) || 1, off = 0;
     var arcs = parts.map(function (p) {
       var pct = (100 * p[1]) / tsum, seg = Math.max(0, pct - (pct > 1.5 ? 1 : 0));
@@ -875,7 +962,7 @@ body.still .card *,body.still .card,body.still .card *::before,body.still .card:
       '<div class="spacer"></div>' +
       '<div class="tc-wrap pop" style="--i:1"><div class="tcard" id="tcard"><div class="in">' +
       '<div class="tc-top"><span>Agent card</span><span>' + esc(D.label) + "</span></div>" +
-      '<div class="tc-id"><span class="tc-emb">' + icon(emb) + '</span><div><p class="tiny" style="opacity:.8">' + who + " type</p><p class=\"tc-name\">" + esc(A.name) + "</p></div></div>" +
+      '<div class="tc-id"><span class="tc-emb">' + (CLAUDE ? mascot() : icon(emb)) + '</span><div><p class="tiny" style="opacity:.8">' + who + " type</p><p class=\"tc-name\">" + esc(A.name) + "</p></div></div>" +
       '<p class="tc-blurb">' + esc(A.blurb) + "</p>" +
       '<div class="radar"><svg viewBox="0 0 100 100"><polygon class="grid" points="' + hexPts(36) + '"/><polygon class="grid" points="' + hexPts(24) + '"/><polygon class="grid" points="' + hexPts(12) + '"/><polygon class="me" points="' + mePts + '"/>' + radarLbl + "</svg></div>" +
       '<div class="tc-foot">' + (A.runner_up ? "<span>Runner-up: <b>" + esc(A.runner_up) + "</b></span>" : "<span></span>") + "<span>★★★★★</span></div>" +
@@ -935,17 +1022,17 @@ body.still .card *,body.still .card,body.still .card *::before,body.still .card:
 
   // 21 · summary poster
   var sumItems = empty ? [] : [
-    ["Hours together", T.active_hours.toFixed(1), "#c6ff3d"],
-    ["Sessions", fmt(T.sessions), "#ff7ad9"],
-    ["Tokens", compact(TK.total), "#4df0ff"],
-    ["Lines changed", compact(T.lines_added + T.lines_removed), "#ffe14d"],
-    ["Top project", TOP.projects[0] ? TOP.projects[0].name : "–", "#ffc4ab"],
-    ["Top tool", TOP.tools[0] ? TOP.tools[0].name : "–", "#a9d8ff"],
-    ["Rhythm", R.chronotype ? R.chronotype.label : "–", "#7cffb2"],
-    ["Longest streak", (R.longest_streak.days || 0) + " days", "#ffffff"]
+    ["Hours together", T.active_hours.toFixed(1), PAL.bento[0]],
+    ["Sessions", fmt(T.sessions), PAL.bento[1]],
+    ["Tokens", compact(TK.total), PAL.bento[2]],
+    ["Lines changed", compact(T.lines_added + T.lines_removed), PAL.bento[3]],
+    ["Top project", TOP.projects[0] ? TOP.projects[0].name : "–", PAL.bento[4]],
+    ["Top tool", TOP.tools[0] ? TOP.tools[0].name : "–", PAL.bento[5]],
+    ["Rhythm", R.chronotype ? R.chronotype.label : "–", PAL.bento[6]],
+    ["Longest streak", (R.longest_streak.days || 0) + " days", PAL.bento[7]]
   ];
   add("summary", "th-grape",
-    shape("circle", 102, 30, 40, "b", 0, 0) + shape("sparkle", 82, 40, 10, "a", 0, 200) +
+    (CLAUDE ? '<div class="pop" style="position:absolute;right:7cqw;top:13.5cqh;width:16cqw;z-index:4;--i:1">' + mascot() + "</div>" : shape("circle", 102, 30, 40, "b", 0, 0) + shape("sparkle", 82, 40, 10, "a", 0, 200)) +
     '<div class="rise" style="--i:0"><p class="lead">' + who + '</p><p class="mega" style="font-size:' + megaSize(D.label, 18) + 'cqw;line-height:.95">' + label + "</p></div>" +
     (empty ? "" : '<p class="h2 rise" style="--i:1;font-size:' + fitSize(D.archetype.name, 8) + 'cqw">' + esc(D.archetype.name) + "</p>") +
     '<div class="bento rise" style="--i:2">' + sumItems.map(function (s) { return '<div style="background:' + s[2] + '"><span>' + esc(s[0]) + "</span><b" + (String(s[1]).length > 11 ? ' class="long"' : "") + ">" + esc(s[1]) + "</b></div>"; }).join("") + "</div>" +
@@ -987,7 +1074,7 @@ body.still .card *,body.still .card,body.still .card *::before,body.still .card:
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
   window.addEventListener("resize", fit);
   document.getElementById("brandLabel").textContent = D.label;
-  document.getElementById("mark").innerHTML = icon("sparkle");
+  document.getElementById("mark").innerHTML = CLAUDE ? mascot() : icon("sparkle");
   document.getElementById("gridBtn").innerHTML = icon("grid");
   document.getElementById("navPrev").innerHTML = icon("left");
   document.getElementById("navNext").innerHTML = icon("right");
@@ -1141,17 +1228,21 @@ body.still .card *,body.still .card,body.still .card *::before,body.still .card:
 
   // ---------- share image (1080×1920) ----------
   function downloadImage() {
-    var F = '"Bricolage Grotesque", system-ui, sans-serif';
-    var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"'), document.fonts.load('600 40px "Bricolage Grotesque"')]) : Promise.resolve();
+    var F = CLAUDE ? 'Fraunces, Georgia, serif' : '"Bricolage Grotesque", system-ui, sans-serif';
+    var FS = CLAUDE ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' : F;
+    var SH = CLAUDE ? { bg: "#1f1e1d", disc: "#788c5d", s1: "#ebdbbc", s2: "#d4a27f", ring: "#788c5d", big: "#d97757", shadow: null, ink: "#faf9f5", w: 500 }
+      : { bg: "#2a0c63", disc: "#c6ff3d", s1: "#ff7ad9", s2: "#4df0ff", ring: "#4df0ff", big: "#ff7ad9", shadow: "#c6ff3d", ink: "#fff", w: 800 };
+    var fam = CLAUDE ? "Fraunces" : '"Bricolage Grotesque"';
+    var ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load("500 100px " + fam), document.fonts.load("800 100px " + fam), document.fonts.load("italic 400 40px " + fam)]) : Promise.resolve();
     ready.catch(function () {}).then(function () {
       var W = 1080, H = 1920, cv = document.createElement("canvas");
       cv.width = W; cv.height = H;
       var x = cv.getContext("2d");
-      x.fillStyle = "#2a0c63"; x.fillRect(0, 0, W, H);
-      x.fillStyle = "#c6ff3d"; x.beginPath(); x.arc(1010, 170, 300, 0, Math.PI * 2); x.fill();
+      x.fillStyle = SH.bg; x.fillRect(0, 0, W, H);
+      x.fillStyle = SH.disc; x.beginPath(); x.arc(1010, 170, 300, 0, Math.PI * 2); x.fill();
       var spark = function (cx, cy, s, col) { x.save(); x.translate(cx - s / 2, cy - s / 2); x.scale(s / 100, s / 100); x.fillStyle = col; x.fill(new Path2D(SPARK)); x.restore(); };
-      spark(930, 560, 120, "#ff7ad9"); spark(820, 470, 50, "#4df0ff");
-      x.strokeStyle = "#4df0ff"; x.lineWidth = 46; x.beginPath(); x.arc(60, 1880, 170, 0, Math.PI * 2); x.stroke();
+      spark(930, 560, 120, SH.s1); spark(820, 470, 50, SH.s2);
+      x.strokeStyle = SH.ring; x.lineWidth = 46; x.beginPath(); x.arc(60, 1880, 170, 0, Math.PI * 2); x.stroke();
       var g = document.createElement("canvas"); g.width = g.height = 220;
       var gx = g.getContext("2d"), img = gx.createImageData(220, 220);
       for (var p = 0; p < img.data.length; p += 4) { var v = Math.random() * 255; img.data[p] = img.data[p + 1] = img.data[p + 2] = v; img.data[p + 3] = 22; }
@@ -1164,26 +1255,33 @@ body.still .card *,body.still .card,body.still .card *::before,body.still .card:
         x.fillText(t, X, Y); if ("letterSpacing" in x) x.letterSpacing = "0px";
       };
       var rr = function (X, Y, w, h, r, col) { x.fillStyle = col; x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); x.fill(); };
-      x.strokeStyle = "#fff"; x.lineWidth = 4; x.beginPath(); if (x.roundRect) x.roundRect(80, 110, 500, 76, 38); else x.rect(80, 110, 500, 76); x.stroke();
-      text("AGENT WRAP · CLAUDE CODE", 30, 116, 160, 800, "#fff", 0, 3);
-      text(whoRaw, 78, 80, 400, 700, "#fff", 900, -2);
+      if (CLAUDE) {
+        var px = 20, ox = 1080 - 110 - 14 * px, oy = 175;
+        WRAPPY.forEach(function (row, yy) { for (var xx = 0; xx < row.length; xx++) { var c = row.charAt(xx); if (c !== ".") { x.fillStyle = WRAPPY_COLORS[c]; x.fillRect(ox + xx * px, oy + yy * px, px + 0.5, px + 0.5); } } });
+      }
+      var textS = function (s, px, X, Y, weight, color, maxW, ls) { var keep = F; F = FS; text(s, px, X, Y, weight, color, maxW, ls); F = keep; };
+      x.font = "800 30px " + FS; if ("letterSpacing" in x) x.letterSpacing = "3px";
+      var bw = x.measureText("AGENT WRAP · CLAUDE CODE").width + 72; if ("letterSpacing" in x) x.letterSpacing = "0px";
+      x.strokeStyle = SH.ink; x.lineWidth = 4; x.beginPath(); if (x.roundRect) x.roundRect(80, 110, bw, 76, 38); else x.rect(80, 110, bw, 76); x.stroke();
+      textS("AGENT WRAP · CLAUDE CODE", 30, 116, 160, 800, SH.ink, 0, 3);
+      text(whoRaw, 78, 80, 400, CLAUDE ? "italic 400" : 700, SH.ink, 900, -2);
       var big = String(D.label), bs = Math.min(330, 1500 / (big.length * 0.62));
-      text(big, bs, 94, 400 + bs * 0.82 + 14, 800, "#c6ff3d", 0, -bs * 0.06);
-      text(big, bs, 80, 400 + bs * 0.82, 800, "#ff7ad9", 0, -bs * 0.06);
+      if (SH.shadow) text(big, bs, 94, 400 + bs * 0.82 + 14, SH.w, SH.shadow, 0, -bs * 0.06);
+      text(big, bs, 80, 400 + bs * 0.82, SH.w, SH.big, 0, -bs * (CLAUDE ? 0.03 : 0.06));
       var y0 = 400 + bs * 0.82 + 110;
       if (!empty) {
-        text("My agent personality", 38, 80, y0, 600, "rgba(255,255,255,.75)", 0, 0);
-        text(D.archetype.name, 96, 80, y0 + 100, 800, "#fff", 920, -3);
+        text("My agent personality", 38, 80, y0, CLAUDE ? "italic 400" : 600, "rgba(250,249,245,.75)", 0, 0);
+        text(D.archetype.name, 96, 80, y0 + 100, SH.w, SH.ink, 920, -3);
         var ty = y0 + 160, tw = 445, th = 170, gap = 30;
         sumItems.forEach(function (s, k) {
           var cx = 80 + (k % 2) * (tw + gap), cy = ty + Math.floor(k / 2) * (th + gap);
           rr(cx, cy, tw, th, 40, s[2]);
-          text(s[0].toUpperCase(), 25, cx + 34, cy + 54, 800, "rgba(20,0,46,.65)", 0, 2);
+          textS(s[0].toUpperCase(), 25, cx + 34, cy + 54, 800, CLAUDE ? "rgba(31,30,29,.62)" : "rgba(20,0,46,.65)", 0, 2);
           var vv = String(s[1]), vs = vv.length > 11 ? 44 : 64;
-          text(vv, vs, cx + 34, cy + 128, 800, "#14002e", tw - 64, -1);
+          text(vv, vs, cx + 34, cy + 128, SH.w, CLAUDE ? "#1f1e1d" : "#14002e", tw - 64, -1);
         });
       }
-      text("Made with Agent Wrap · from local Claude Code logs", 30, 80, H - 90, 600, "rgba(255,255,255,.7)", 0, 0);
+      textS("Made with Agent Wrap · from local Claude Code logs", 30, 80, H - 90, 600, "rgba(250,249,245,.7)", 0, 0);
       var a = document.createElement("a");
       a.download = "agent-wrap-" + String(D.label).replace(/\W+/g, "-").toLowerCase() + ".png";
       a.href = cv.toDataURL("image/png");

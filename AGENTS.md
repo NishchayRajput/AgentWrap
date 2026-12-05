@@ -38,6 +38,9 @@ The defaults are sensible. Ask at most these, in one message, and skip any the u
 already answered:
 
 - **Name** for the cards (first name or handle), or none.
+- **Theme:** `neon` (bold, colorful poster style; the default) or `claude` (warm,
+  editorial: terracotta and cream, serif headlines, and Wrappy the pixel mascot).
+  If you have a multiple-choice question tool, use it here.
 - **Period:** this calendar year (default), `--all`, `--month YYYY-MM`, or `--since/--until`.
 - **Sharing:** will they post it publicly? If yes, add `--redact`.
 
@@ -45,6 +48,7 @@ already answered:
 
 ```bash
 python3 wrap.py --name "Ada"                 # this year → wrap-output/wrap.html
+python3 wrap.py --name "Ada" --theme claude  # warm Claude-style theme
 python3 wrap.py --name "Ada" --redact        # safe to share publicly
 python3 wrap.py --all                        # everything on disk
 python3 wrap.py --month 2026-11              # a monthly wrap
@@ -63,7 +67,7 @@ write `wrap-output/narrative.json`: one short caption per card, in a warm, playf
 Wrapped-like voice. Then re-render:
 
 ```bash
-python3 wrap.py --name "Ada" --narrative wrap-output/narrative.json
+python3 wrap.py --name "Ada" --narrative wrap-output/narrative.json   # keep the same --theme and other options
 ```
 
 Rules for captions:

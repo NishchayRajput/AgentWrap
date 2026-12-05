@@ -12,6 +12,8 @@ a personality reveal, a cost receipt and a shareable summary image.
 - **One file out.** You get a single `wrap.html` (fonts included) you can open, keep or send.
 - **Looks the part.** Bold poster-style cards with animated shapes, a radial activity clock, a heatmap,
   a holographic "agent card", a receipt, and circle-wipe transitions. Works on phones and desktops.
+- **Two themes.** `neon` (bold and colorful, the default) or `claude` (warm terracotta and cream,
+  serif headlines, and Wrappy, our pixel gift-box mascot). `/wrap` asks which one you want.
 - **Agent-friendly.** Any coding agent can make your wrap by following [`AGENTS.md`](AGENTS.md),
   and can add personal captions to each card.
 
@@ -72,7 +74,7 @@ On desktop, move your mouse over the personality card to tilt it.
 
 ```text
 python3 wrap.py [--year 2026 | --all | --month 2026-11] [--since YYYY-MM-DD] [--until YYYY-MM-DD]
-                [--name NAME] [--redact] [--narrative FILE] [--out DIR] [--claude-dir DIR]
+                [--name NAME] [--theme neon|claude] [--redact] [--narrative FILE] [--out DIR] [--claude-dir DIR]
                 [--json-only] [--open] [--quiet]
 ```
 
@@ -80,6 +82,7 @@ python3 wrap.py [--year 2026 | --all | --month 2026-11] [--since YYYY-MM-DD] [--
 |---|---|
 | `--year`, `--all`, `--month`, `--since`, `--until` | the period to wrap (default: this calendar year) |
 | `--name` | the name shown on the cards |
+| `--theme` | `neon` (default): bold, colorful posters · `claude`: warm terracotta and cream, serif headlines, and Wrappy the pixel mascot |
 | `--redact` | hides project names, file names, branches, prompt text and session titles, for posting publicly |
 | `--narrative FILE` | JSON of one-line captions per card (see AGENTS.md) |
 | `--claude-dir` | your Claude Code folder, if it isn't `~/.claude` or `$CLAUDE_CONFIG_DIR` |
@@ -120,7 +123,7 @@ agent_wrap/parse.py         reads Claude Code JSONL logs
 agent_wrap/stats.py         computes every stat (documented in docs/STATS.md)
 agent_wrap/pricing.py       model list prices, with source and date
 agent_wrap/template.html    the story page: plain HTML/CSS/JS, no dependencies
-agent_wrap/assets/fonts/    embedded fonts (Bricolage Grotesque, JetBrains Mono; SIL OFL 1.1)
+agent_wrap/assets/fonts/    embedded fonts (Bricolage Grotesque, JetBrains Mono, Fraunces; SIL OFL 1.1)
 scripts/make_demo_data.py   generates a fake year of sessions
 tests/                      python3 -m unittest discover -s tests
 ```
@@ -140,9 +143,11 @@ Anthropic, Spotify or YouTube. "Claude" and "Claude Code" are trademarks of Anth
 Prices in `agent_wrap/pricing.py` come from Anthropic's public pricing page on the date
 noted there and may change.
 
-Fonts: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and
-[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono), both under the SIL Open Font
-License 1.1 (see `agent_wrap/assets/fonts/`).
+Fonts: [Bricolage Grotesque](https://github.com/ateliertriay/bricolage),
+[JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) and
+[Fraunces](https://github.com/undercasetype/Fraunces), all under the SIL Open Font
+License 1.1 (see `agent_wrap/assets/fonts/`). The `claude` theme is inspired by Claude's warm
+palette; it does not use Anthropic's logos or mascot.
 
 ## License
 

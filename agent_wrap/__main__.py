@@ -38,6 +38,8 @@ def build_parser():
     p.add_argument("--name", help="name shown on the cards, e.g. your first name or handle")
     p.add_argument("--redact", action="store_true",
                    help="hide project names, file names, prompts and session titles (for sharing)")
+    p.add_argument("--theme", choices=render.THEMES, default="neon",
+                   help="look of the cards: neon (bold, colorful) or claude (warm, editorial)")
     p.add_argument("--narrative", help="JSON file of one-line captions per card (written by an agent)")
     p.add_argument("--json-only", action="store_true", help="write stats.json only, no HTML")
     p.add_argument("--open", action="store_true", help="open the wrap in your browser when done")
@@ -103,6 +105,7 @@ def main(argv=None):
         result = stats_mod.redact(result)
     if args.narrative:
         result["narrative"] = load_narrative(args.narrative)
+    result["theme"] = args.theme
 
     os.makedirs(args.out, exist_ok=True)
     json_path = os.path.join(args.out, "stats.json")
