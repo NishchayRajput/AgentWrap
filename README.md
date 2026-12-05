@@ -5,7 +5,7 @@ into a set of animated story cards, in the style of the year-end music and video
 hours together, tokens, lines changed, top projects and tools, your coding rhythm, streaks,
 a personality reveal, a cost receipt and a shareable summary image.
 
-![Agent Wrap preview (demo data)](docs/preview.png)
+![Agent Wrap in both themes, neon and claude (demo data)](docs/preview.png)
 
 - **Private.** Runs entirely on your machine. Your logs never leave it. The page makes no network requests.
 - **Zero install.** Python 3.8+ and nothing else: no pip packages, Node or build step.
